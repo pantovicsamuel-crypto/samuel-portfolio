@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samuel Pantovic | Professional Portfolio</title>
+  <meta name="description" content="Professional portfolio for Samuel Pantovic featuring contact information, about me, work history, projects, education, skills, coursework, and professional development." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #111827;
+      --card: #1e293b;
+      --text: #e5e7eb;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-dark: #0ea5e9;
+      --line: rgba(255,255,255,0.08);
+      --shadow: 0 12px 30px rgba(0,0,0,0.25);
+      --radius: 20px;
+      --max: 1150px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #0f172a 0%, #111827 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: #7dd3fc; }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: 0 auto;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      background: rgba(15, 23, 42, 0.88);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      font-size: 0.95rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 72px 0 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1.08;
+      margin: 0 0 18px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin: 0 0 24px;
+      max-width: 650px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #082f49;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      color: #082f49;
+    }
+
+    .btn-secondary {
+      border-color: rgba(255,255,255,0.15);
+      color: var(--text);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(56, 189, 248, 0.5);
+      color: var(--accent);
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(30,41,59,0.98), rgba(17,24,39,0.98));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      object-fit: cover;
+    }
+
+    .quick-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    section {
+      padding: 30px 0 18px;
+    }
+
+    .section-heading {
+      margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+      font-size: 1.9rem;
+      margin: 0 0 6px;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .card-image {
+      height: 220px;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+
+    ul {
+      margin: 10px 0 0;
+      padding-left: 18px;
+    }
+
+    li { margin-bottom: 8px; }
+
+    .single-card {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 0;
+      align-items: stretch;
+    }
+
+    .single-card img {
+      height: 100%;
+      min-height: 100%;
+      object-fit: cover;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .project-card img {
+      height: 200px;
+      object-fit: cover;
+    }
+
+    footer {
+      padding: 40px 0 60px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .single-card,
+      .grid,
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 50px;
+      }
+
+      .hero-card img {
+        min-height: 320px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+      }
+
+      .section-heading h2 {
+        font-size: 1.55rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">Samuel Pantovic</div>
+      <nav class="nav-links">
+        <a href="#contact">Contact</a>
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#coursework">Coursework</a>
+        <a href="#development">Development</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Professional Portfolio</span>
+          <h1>Entrepreneurship, AI, and Technical Communication</h1>
+          <p>
+            Welcome to my professional portfolio. This site highlights my background,
+            business experience, academic work, and career goals. My focus is on building
+            modern businesses through strategy, branding, automation, and strong customer experiences.
+          </p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#projects">View Projects</a>
+            <a class="btn btn-secondary" href="#contact">Contact Me</a>
+          </div>
+          <div class="quick-info">
+            <span>📍 Phoenix, Arizona</span>
+            <span>💼 Business Development</span>
+            <span>🤖 AI & Marketing</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" alt="Professional team and business planning workspace" />
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Contact Information</h2>
+          <p>Professional contact details and primary communication channels.</p>
+        </div>
+        <div class="card single-card">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" alt="Laptop and phone representing modern contact and communication" />
+          <div class="card-body">
+            <h3>Samuel Pantovic</h3>
+            <p>I am available for business opportunities, portfolio reviews, and professional networking.</p>
+            <div class="contact-list">
+              <div><strong>Email:</strong> samuelpantovic@email.com</div>
+              <div><strong>Phone:</strong> (555) 555-5555</div>
+              <div><strong>Location:</strong> Phoenix, Arizona</div>
+              <div><strong>Portfolio:</strong> yourwebsite.github.io</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <h2>About Me</h2>
+          <p>A concise overview of my goals, background, and professional direction.</p>
+        </div>
+        <div class="card single-card">
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80" alt="Young entrepreneur working at a laptop" />
+          <div class="card-body">
+            <h3>Objectives and Summary</h3>
+            <p>
+              I am an entrepreneur with strong interests in luxury service businesses, AI-driven strategy,
+              digital marketing, and scalable systems. My goal is to build businesses that combine excellent
+              customer experience with technology, automation, and effective branding.
+            </p>
+            <p>
+              Through my academic and business work, I have focused on technical writing, communication,
+              business planning, and applied AI concepts. I am especially interested in using modern tools
+              to streamline operations and improve the customer journey.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Work History</h2>
+          <p>Professional experience focused on entrepreneurship, service design, and client-facing operations.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <img class="card-image" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80" alt="Luxury event setup representing photo booth business work" />
+            <div class="card-body">
+              <h3>Owner | Forever Flash Photo Booth</h3>
+              <p>Luxury event service business specializing in weddings and premium customer experiences.</p>
+              <ul>
+                <li>Manage branding, booking workflows, and customer communication.</li>
+                <li>Build automated systems for consultations, contracts, invoices, and payments.</li>
+                <li>Develop marketing materials and improve client experience from inquiry to delivery.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="card">
+            <img class="card-image" src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1200&q=80" alt="Indoor golf simulator setup representing golf business experience" />
+            <div class="card-body">
+              <h3>Owner | Golf Nomad</h3>
+              <p>Portable golf simulator and golf business concept focused on mobility, growth, and customer engagement.</p>
+              <ul>
+                <li>Develop business models for golf entertainment and service expansion.</li>
+                <li>Plan future revenue strategies, pricing structures, and operational systems.</li>
+                <li>Explore scalable concepts including simulator services and facility development.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Projects and Gallery</h2>
+          <p>Selected projects that demonstrate business development, creativity, and applied technical skills.</p>
+        </div>
+        <div class="project-grid">
+          <article class="card project-card">
+            <img class="card-image" src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80" alt="Wedding event project" />
+            <div class="card-body">
+              <h3>Luxury Wedding Event Experience</h3>
+              <p>Developed a client-facing portfolio and booking system for a premium event business.</p>
+            </div>
+          </article>
+          <article class="card project-card">
+            <img class="card-image" src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=1200&q=80" alt="Golf simulator project" />
+            <div class="card-body">
+              <h3>Portable Golf Simulator Concept</h3>
+              <p>Designed a business concept centered on mobility, customer entertainment, and future expansion.</p>
+            </div>
+          </article>
+          <article class="card project-card">
+            <img class="card-image" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" alt="AI business project dashboard" />
+            <div class="card-body">
+              <h3>AI Business and Website Projects</h3>
+              <p>Created class projects focused on AI applications, website presentation, and business innovation.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Education</h2>
+          <p>Academic background and areas of concentration relevant to my long-term goals.</p>
+        </div>
+        <div class="card single-card">
+          <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80" alt="College campus and academic success" />
+          <div class="card-body">
+            <h3>Academic Focus</h3>
+            <p>
+              My education supports my interests in entrepreneurship, communication, marketing, and applied AI.
+              I am building a foundation that connects business strategy with human behavior, modern technology,
+              and professional communication.
+            </p>
+            <ul>
+              <li>Business and entrepreneurship concepts</li>
+              <li>Marketing and branding strategy</li>
+              <li>Technical writing and professional communication</li>
+              <li>Artificial intelligence applications in business</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Skills</h2>
+          <p>Core skills developed through coursework, business building, and project work.</p>
+        </div>
+        <div class="card single-card">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80" alt="Business planning and analytics workspace" />
+          <div class="card-body">
+            <h3>Professional and Technical Skills</h3>
+            <div class="pill-row">
+              <span class="pill">Business Development</span>
+              <span class="pill">Customer Service</span>
+              <span class="pill">Brand Strategy</span>
+              <span class="pill">Website Design</span>
+              <span class="pill">AI Tools</span>
+              <span class="pill">Automation</span>
+              <span class="pill">Technical Writing</span>
+              <span class="pill">Digital Marketing</span>
+            </div>
+            <ul>
+              <li>Create clear and professional written content for business and academic use.</li>
+              <li>Design and organize client workflows using booking and CRM systems.</li>
+              <li>Apply AI tools to business ideas, presentation design, and marketing tasks.</li>
+              <li>Build visually organized webpages with clean structure and readable layouts.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="coursework">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Course Work</h2>
+          <p>Selected academic areas that strengthened my communication and business skills.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <img class="card-image" src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1200&q=80" alt="Technical writing and schoolwork" />
+            <div class="card-body">
+              <h3>Technical Writing</h3>
+              <p>Developed experience in organizing information clearly, designing readable documents, and writing for a specific audience.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img class="card-image" src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80" alt="Marketing and teamwork" />
+            <div class="card-body">
+              <h3>Marketing and Business Courses</h3>
+              <p>Strengthened skills in branding, business analysis, persuasion, visual communication, and strategic thinking.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="development">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Professional Development</h2>
+          <p>Growth areas, achievements, and ongoing development as an entrepreneur and student.</p>
+        </div>
+        <div class="card single-card">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80" alt="Growth chart and business development" />
+          <div class="card-body">
+            <h3>Achievements and Growth</h3>
+            <ul>
+              <li>Built business concepts in luxury services and golf entertainment.</li>
+              <li>Created structured workflows for booking, contracts, invoicing, and communication.</li>
+              <li>Applied classroom learning to real-world projects and portfolio development.</li>
+              <li>Improved confidence in presenting ideas visually and professionally.</li>
+            </ul>
+            <p>
+              My next step is to continue building businesses that combine strong branding,
+              efficient systems, and modern technology.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Samuel Pantovic</strong> | Professional Portfolio</p>
+      <p>Built for presentation, GitHub Pages, and portfolio submission.</p>
+    </div>
+  </footer>
+</body>
+</html>
